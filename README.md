@@ -88,6 +88,19 @@ python -m shellparity
 
 It is not on PyPI yet (the name was free as of Oct 2026).
 
+
+## When a tool exists in the terminal but not in CI
+
+Start with the scripted demo to see a reproducible PATH and locale mismatch. For your environment, run from the same project and select the shell mode the automation actually uses.
+
+```sh
+shellparity --demo scripted
+```
+
+Compare executable path and tool version before changing startup files. Treat suggested snippets as drafts: do not paste secrets or replace PATH wholesale; verify the same command in the non-interactive shell after any change.
+
+See the [bilingual scenario on the project page](docs/index.html#first-check).
+
 ## Usage
 
 ```sh
