@@ -73,6 +73,9 @@ def test_utf8_detection_from_character_count():
     assert snapshot_from_records("m", "bash", _rec(persian_chars="8"))["locale"]["utf8"] is False
     assert snapshot_from_records("m", "bash", _rec(persian_chars="6"))["locale"]["utf8"] is None
     assert snapshot_from_records("m", "bash", _rec(persian_chars="x"))["locale"]["utf8"] is None
+    # the charmap wins over the character count, which depends on which wc is installed
+    assert snapshot_from_records("m", "bash", _rec(persian_chars="4", charmap="ANSI_X3.4-1968"))["locale"]["utf8"] is False
+    assert snapshot_from_records("m", "bash", _rec(persian_chars="8", charmap="UTF-8"))["locale"]["utf8"] is True
 
 
 def test_interactive_flag_and_ok():
