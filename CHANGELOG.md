@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- UTF-8 detection now trusts `locale charmap` and only falls back to counting characters with `wc -m`. Ubuntu 25.10+ ships uutils `wc`, which counts UTF-8 characters even in the C locale, so a non-UTF-8 agent shell was reported as UTF-8 there.
+
+### Added
+- CI runs the test suite on every push and pull request (Python 3.10 and 3.13).
+
 ## [0.1.0] - 2026-10-18
 
 First release.

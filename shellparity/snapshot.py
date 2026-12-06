@@ -117,7 +117,10 @@ def snapshot_from_records(mode: str, shell: str, rec: Dict[str, str]) -> Dict[st
     if pc.isdigit():
         chars = int(pc)
     utf8: Optional[bool] = None
-    if chars == 4:
+    cm = rec.get("charmap", "").upper().replace("-", "")
+    if cm:  # libc's view wins: uutils wc (Ubuntu 25.10+) counts UTF-8 characters even in the C locale
+        utf8 = cm == "UTF8"
+    elif chars == 4:
         utf8 = True
     elif chars == 8:
         utf8 = False
