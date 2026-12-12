@@ -162,7 +162,8 @@ def test_human_mode_has_a_tty_and_is_interactive(home):
 
 @requires_bash
 def test_clean_home_has_no_error_or_warning_findings(home):
-    res = analyze_home(home, extra_env={"LANG": "C.UTF-8"} if utf8_locale_available() else None)
+    # A system profile may select a different Git even when the user has no rc files.
+    res = analyze_home(home, tools=("bash",), extra_env={"LANG": "C.UTF-8"} if utf8_locale_available() else None)
     bad = [f.id for f in res["findings"] if f.severity in ("error", "warn")]
     # /etc/profile on some systems adds PATH entries; anything else is a real false positive
     assert all(i.startswith(("path.missing", "tool.missing", "locale")) for i in bad), bad
